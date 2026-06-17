@@ -1,0 +1,1 @@
+import fake_uv_pip_shim; fake_uv_pip_shim.install()

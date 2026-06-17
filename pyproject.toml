@@ -1,0 +1,34 @@
+[build-system]
+requires = ["setuptools>=64", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "fake-uv-pip"
+version = "0.1.0"
+description = "Shadow python -m pip and route it to uv pip."
+readme = "README.md"
+requires-python = ">=3.8"
+license = { text = "MIT" }
+authors = [{ name = "Nicholas Long", email = "nicholaslong94@gmail.com" }]
+keywords = ["pip", "uv", "shim", "packaging"]
+classifiers = [
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Topic :: System :: Installation/Setup",
+]
+
+[project.urls]
+Homepage = "https://github.com/cptspacemanspiff/fake-uv-pip"
+Repository = "https://github.com/cptspacemanspiff/fake-uv-pip"
+
+[project.optional-dependencies]
+test = ["pytest"]
+
+[tool.setuptools.packages.find]
+include = ["fake_uv_pip_shim*"]
+
+[tool.setuptools.data-files]
+"" = ["fake_uv_pip.pth"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
